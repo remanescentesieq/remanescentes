@@ -89,6 +89,8 @@
    ATIVIDADES 2026 (fotos reais da retrospectiva)
    ========================================================= */
 window.ATIVIDADES = [
+  { id: "evang-ruas", nome: "Evangelismo nas Ruas", tipo: "evangelismo", tag: "Evangelismo", linha: "Alimento, louvor e a Palavra para quem está na rua", capa: "7_evang_01.jpg",
+    fotos: ["7_evang_01", "v:7_evang_v1", "v:7_evang_v2"] },
   { id: "blitz", nome: "Blitz de Oração", tipo: "evangelismo", tag: "Evangelismo", linha: "Nas ruas, levando esperança", capa: "6_blitz_02.jpg",
     fotos: ["6_blitz_01", "6_blitz_03", "6_blitz_07", "6_blitz_02", "6_blitz_04", "6_blitz_08", "6_blitz_05", "6_blitz_09", "6_blitz_06"] },
   { id: "acamp", nome: "Acampamento 2026", tipo: "encontros", tag: "Encontro", linha: "Batismo, lava-pés e comunhão", capa: "5_acamp_09.jpg",
@@ -103,12 +105,22 @@ window.ATIVIDADES = [
     fotos: ["1_culto1403_04", "1_culto1403_01", "1_culto1403_09", "1_culto1403_05", "1_culto1403_08", "1_culto1403_02", "1_culto1403_07", "1_culto1403_03", "1_culto1403_06"] }
 ];
 
+/* itens que começam com "v:" são vídeos (NOME.mp4 + capa NOME.jpg + thumb_NOME.jpg) */
+const nomeArq = (f) => f.replace(/^v:/, "");
+function contagem(lista) {
+  const v = lista.filter((f) => f.startsWith("v:")).length, f = lista.length - v;
+  const p = [];
+  if (f) p.push(f + (f === 1 ? " foto" : " fotos"));
+  if (v) p.push(v + (v === 1 ? " vídeo" : " vídeos"));
+  return p.join(" · ");
+}
+
 window.renderAtividades = function (alvo, lista) {
   const I = window.ICONS;
   alvo.innerHTML = lista.map((a) => `
     <button class="ativ rev vis" data-id="${a.id}" aria-label="Ver fotos: ${a.nome}">
       <img src="assets/fotos/thumb_${a.capa}" alt="${a.nome}" loading="lazy">
-      <span class="qtd">${I.fotos} ${a.fotos.length} fotos</span>
+      <span class="qtd">${I.fotos} ${contagem(a.fotos)}</span>
       <div class="info"><span class="tag">${a.tag}</span><h3>${a.nome}</h3><p>${a.linha}</p></div>
     </button>`).join("");
   alvo.querySelectorAll(".ativ").forEach((b) => (b.onclick = () => abrirGaleria(b.dataset.id)));
@@ -123,7 +135,7 @@ function abrirGaleria(id, idx = 0) {
     LB = document.createElement("div");
     LB.className = "lb";
     LB.innerHTML = `<div class="lb-top"><h3></h3><button class="lb-x" aria-label="Fechar">${I.x}</button></div>
-      <div class="lb-main"><button class="lb-nav prev" aria-label="Anterior">${I.prev}</button><img alt=""><button class="lb-nav next" aria-label="Próxima">${I.next}</button></div>
+      <div class="lb-main"><button class="lb-nav prev" aria-label="Anterior">${I.prev}</button><img alt=""><video controls playsinline preload="metadata" hidden></video><button class="lb-nav next" aria-label="Próxima">${I.next}</button></div>
       <div class="lb-thumbs"></div>`;
     document.body.append(LB);
     LB.querySelector(".lb-x").onclick = fechar;
@@ -141,7 +153,7 @@ function abrirGaleria(id, idx = 0) {
     LB.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) mostrar(lbIdx + (dx < 0 ? 1 : -1)); x0 = null; });
   }
   LB.querySelector(".lb-top h3").innerHTML = `${lbAtiv.nome}<small>${lbAtiv.linha}</small>`;
-  LB.querySelector(".lb-thumbs").innerHTML = lbAtiv.fotos.map((f, i) => `<img src="assets/fotos/thumb_${f}.jpg" data-i="${i}" alt="">`).join("");
+  LB.querySelector(".lb-thumbs").innerHTML = lbAtiv.fotos.map((f, i) => `<img src="assets/fotos/thumb_${nomeArq(f)}.jpg" data-i="${i}" alt="">`).join("");
   LB.querySelectorAll(".lb-thumbs img").forEach((t) => (t.onclick = () => mostrar(+t.dataset.i)));
   LB.classList.add("on");
   document.body.style.overflow = "hidden";
@@ -150,12 +162,20 @@ function abrirGaleria(id, idx = 0) {
 function mostrar(i) {
   const n = lbAtiv.fotos.length;
   lbIdx = (i + n) % n;
-  LB.querySelector(".lb-main img").src = `assets/fotos/${lbAtiv.fotos[lbIdx]}.jpg`;
+  const item = lbAtiv.fotos[lbIdx], nome = nomeArq(item), img = LB.querySelector(".lb-main img"), vid = LB.querySelector(".lb-main video");
+  vid.pause();
+  if (item.startsWith("v:")) {
+    img.hidden = true; vid.hidden = false;
+    vid.poster = `assets/fotos/${nome}.jpg`; vid.src = `assets/fotos/${nome}.mp4`;
+  } else {
+    vid.hidden = true; vid.removeAttribute("src"); vid.load();
+    img.hidden = false; img.src = `assets/fotos/${nome}.jpg`;
+  }
   LB.querySelectorAll(".lb-thumbs img").forEach((t, k) => t.classList.toggle("on", k === lbIdx));
   const on = LB.querySelector(".lb-thumbs img.on");
   if (on) on.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
 }
-function fechar() { LB.classList.remove("on"); document.body.style.overflow = ""; }
+function fechar() { LB.querySelector(".lb-main video").pause(); LB.classList.remove("on"); document.body.style.overflow = ""; }
 window.abrirGaleria = abrirGaleria;
 
 /* =========================================================
