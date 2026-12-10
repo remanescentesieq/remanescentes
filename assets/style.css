@@ -184,28 +184,38 @@ section{padding:110px 0}
 .todo-mes span{color:var(--muted);font-size:.9rem}
 @media(max-width:800px){.todo-mes{grid-template-columns:1fr}}
 
-.meses{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.mes{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+/* agenda do ano: mesmo visual da arte mensal (céu, borda dourada, Bebas/Montserrat/Playfair) */
+.meses{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.mes{position:relative;border:1px solid rgba(217,162,74,.3);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(10,12,18,.55),rgba(10,12,18,.92) 60%),url(img/ceu.jpg) center top/cover;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .mes.passado{opacity:.55}
-.mes.atual{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.mes-cab{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
-.mes-cab h3{font-size:2.1rem}
-.mes-cab .n{font-family:"Bebas";color:#4a3c2c;font-size:2.1rem}
-.mes ul{list-style:none;padding:8px 24px 14px;flex:1}
-.mes li{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
-.mes li:last-child{border-bottom:0}
-.mes .dia{text-align:center;background:#241d16;border-radius:10px;padding:8px 4px;align-self:start}
-.mes .dia b{display:block;font-family:"Bebas";font-size:1.7rem;line-height:1;color:var(--accent);font-weight:400}
-.mes .dia small{font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--muted)}
-.mes .ev b{display:block;font-weight:700;font-size:.98rem;line-height:1.3}
-.mes .ev .sub{font-size:.82rem;color:var(--muted)}
-.mes .ev .tema{font-family:"Playfair";font-style:italic;color:#e9c48e;font-size:.95rem;display:block;margin-top:3px}
-.mes .ev .hora{display:inline-block;margin-top:6px;font-size:.68rem;font-weight:700;letter-spacing:.14em;padding:3px 8px;border-radius:6px;background:#2b2219;color:var(--muted)}
-.mes .ev .tipo-live{color:#7cc4ff}
-.mes-pe{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.mes.atual{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 40px rgba(245,167,66,.25)}
+.mes-cab{display:flex;justify-content:space-between;align-items:center;padding:24px 28px 8px}
+.mes-cab h3{font-size:2.6rem;letter-spacing:.04em;background:linear-gradient(180deg,#fff,#efe6d6 55%,#bfb3a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mes-cab h3 span{background:linear-gradient(180deg,#ffd391,#f0a43c 55%,#b8651c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mes-cab .n{font-family:"Bebas";color:rgba(233,220,196,.25);font-size:2.4rem}
+.mes ul{list-style:none;padding:14px 22px 18px;flex:1;display:flex;flex-direction:column;gap:14px}
+.ev-card{position:relative;display:flex;align-items:center;gap:18px;padding:16px 18px 16px 22px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,rgba(28,36,54,.94),rgba(12,17,28,.96));border:1.5px solid rgba(217,162,74,.35);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.ev-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#f5a742,#a8561a)}
+.ev-card.evento{background:linear-gradient(160deg,rgba(70,44,16,.97),rgba(18,15,14,.97) 75%);border-color:#f5a742;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 26px rgba(245,167,66,.2)}
+.ev-card.live{border-color:rgba(255,90,70,.45)}
+.ev-card.live::before{background:linear-gradient(180deg,#ff6a4d,#a8261a)}
+.ev-dia{width:74px;flex:none;text-align:center;border-right:1.5px solid rgba(233,220,196,.15);padding-right:14px}
+.ev-dia b{display:block;font-family:"Bebas";font-weight:400;font-size:3.3rem;line-height:.9;color:#f5a742;white-space:nowrap}
+.ev-dia b.longo{font-size:2.1rem}
+.ev-card.evento .ev-dia b{color:#ffd391}.ev-card.live .ev-dia b{color:#ff7a5c}
+.ev-dia small{display:block;font-weight:800;font-size:.66rem;letter-spacing:.14em;color:#cfc3ae;margin-top:4px}
+.ev-txt{flex:1;min-width:0}
+.ev-tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#f5a742}
+.ev-tag i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.ev-card.evento .ev-tag{color:#ffd391}.ev-card.live .ev-tag{color:#ff7a5c}
+.ev-txt h4{font-family:"Montserrat";font-weight:800;font-size:1.12rem;line-height:1.15;text-transform:uppercase;color:#fff;margin-top:4px}
+.ev-sub{display:block;font-family:"Playfair";font-style:italic;font-weight:600;font-size:.95rem;color:#ffd391;line-height:1.25;margin-top:3px}
+.ev-det{display:block;font-weight:600;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#d8ccb6;margin-top:6px}
+.ev-det b{color:#ffd391;font-weight:800}
+.mes-pe{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 28px;border-top:1px dashed rgba(233,220,196,.2);font-size:.8rem;color:#cfc3ae}
 .mes-pe a{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;white-space:nowrap}
-@media(max-width:980px){.meses{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.meses{grid-template-columns:1fr}}
+@media(max-width:860px){.meses{grid-template-columns:1fr}}
+@media(max-width:480px){.mes ul{padding:12px 14px 16px}.ev-card{gap:12px;padding:14px 12px 14px 16px}.ev-dia{width:58px;padding-right:10px}.ev-dia b{font-size:2.6rem}.ev-dia b.longo{font-size:1.6rem}.ev-txt h4{font-size:1rem}.mes-cab{padding:20px 20px 4px}}
 .arte-anual{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:100px}
 .arte-anual img{border-radius:var(--r);border:1px solid var(--line)}
 @media(max-width:860px){.arte-anual{grid-template-columns:1fr}}
