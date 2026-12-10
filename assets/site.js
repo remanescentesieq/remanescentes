@@ -213,3 +213,46 @@ window.renderProximo = function (alvo) {
   const a = alvo.querySelector("[data-zap]");
   a.href = window.zapLink(a.dataset.zap); a.target = "_blank"; a.rel = "noopener"; a.insertAdjacentHTML("afterbegin", window.ICONS.zap);
 };
+
+/* =========================================================
+   APP (PWA): instalar no celular
+   ========================================================= */
+(function () {
+  if ("serviceWorker" in navigator) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+  const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (instalado) return;
+  const CHAVE = "app-aviso-fechado";
+  const fechadoEm = +localStorage.getItem(CHAVE) || 0;
+  if (Date.now() - fechadoEm < 7 * 864e5) return; // fechou o aviso: só mostra de novo depois de 7 dias
+
+  const ua = navigator.userAgent;
+  const ehIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const compartilhar = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>';
+
+  function aviso(html, onInstalar) {
+    const el = document.createElement("div");
+    el.className = "app-aviso";
+    el.innerHTML = `<img src="assets/app/icon-192.png" alt=""><div class="app-txt">${html}</div>
+      ${onInstalar ? '<button class="btn btn-primary app-sim">Instalar</button>' : ""}
+      <button class="app-x" aria-label="Fechar">${window.ICONS ? window.ICONS.x : "×"}</button>`;
+    document.body.append(el);
+    requestAnimationFrame(() => el.classList.add("on"));
+    const fechar = () => { el.classList.remove("on"); setTimeout(() => el.remove(), 400); };
+    el.querySelector(".app-x").onclick = () => { localStorage.setItem(CHAVE, Date.now()); fechar(); };
+    if (onInstalar) el.querySelector(".app-sim").onclick = () => { fechar(); onInstalar(); };
+  }
+
+  // Android / computador (Chrome, Edge, Samsung): o navegador avisa que dá para instalar
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    setTimeout(() => aviso("<b>App Remanescentes</b><span>Abra direto da tela do celular.</span>",
+      () => e.prompt()), 2500);
+  });
+
+  // iPhone: não tem botão automático, então mostramos o passo a passo
+  if (ehIOS) {
+    setTimeout(() => aviso(`<b>Instale o app Remanescentes</b><span>Toque em ${compartilhar} <em>Compartilhar</em> e depois em <em>Adicionar à Tela de Início</em>.</span>`), 2500);
+  }
+})();

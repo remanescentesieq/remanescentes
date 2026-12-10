@@ -1,0 +1,22 @@
+{
+  "name": "Remanescentes · Ministério de Homens",
+  "short_name": "Remanescentes",
+  "description": "Grupo de homens da Igreja Quadrangular do Água Branca, Contagem/MG: agenda, trabalhos, fotos e contribuição.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b09",
+  "theme_color": "#0d0b09",
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Cronograma 2027", "url": "./cronograma.html" },
+    { "name": "Trabalhos", "url": "./trabalhos.html" },
+    { "name": "Contribuir", "url": "./contribuir.html" }
+  ]
+}

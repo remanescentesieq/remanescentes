@@ -24,6 +24,7 @@ No ar em: https://remanescentesieq.github.io/remanescentes/
 - `assets/img/` — capas (`capa-conferencia`, `capa-trilha`, `capa-acampamento`), logo, QR do PIX.
 - `assets/fotos/` — fotos das galerias: cada foto precisa existir como `NOME.jpg` **e** `thumb_NOME.jpg`.
 - `assets/video/` — vídeo da retrospectiva 2026 e capa do vídeo.
+- `manifest.webmanifest`, `sw.js`, `assets/app/` — app (PWA): ícones, cópia offline e aviso "Instalar". O `sw.js` busca páginas/JS/CSS na internet primeiro, então mudanças aparecem sem mexer nele; fotos ficam guardadas (se trocar uma foto mantendo o mesmo nome, mude `CACHE` no `sw.js`).
 
 ## Cuidado: toda imagem citada tem que estar no repositório
 Os dois problemas de 10/12/2026 (topo do Cronograma todo preto e carrosséis com fotos em branco) foram imagens citadas no código que não tinham sido enviadas.

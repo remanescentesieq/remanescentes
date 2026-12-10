@@ -292,3 +292,16 @@ section.com-fundo>.wrap{position:relative;z-index:2}
 .video-ano{margin:10px 0 90px}
 .video-yt{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);background:#000}
 .video-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- aviso de instalar o app ---------- */
+.app-aviso{position:fixed;left:16px;bottom:16px;z-index:70;width:min(440px,calc(100% - 110px));display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:18px;background:linear-gradient(160deg,rgba(28,36,54,.97),rgba(12,17,28,.98));border:1.5px solid rgba(217,162,74,.45);box-shadow:0 16px 40px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .4s ease}
+.app-aviso.on{transform:none}
+.app-aviso img{width:44px;height:44px;border-radius:11px;flex:none}
+.app-txt{flex:1;min-width:0;font-size:.78rem;line-height:1.35;color:#d8ccb6}
+.app-txt b{display:block;color:#fff;font-size:.86rem;margin-bottom:2px}
+.app-txt em{font-style:normal;font-weight:700;color:#ffd391}
+.app-txt svg{width:15px;height:15px;display:inline;vertical-align:-2px;color:#4da3ff}
+.app-aviso .app-sim{padding:10px 16px;font-size:.7rem;flex:none}
+.app-x{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px;flex:none}
+.app-x svg{width:18px;height:18px}
+@media(max-width:420px){.app-aviso{left:10px;bottom:12px;width:calc(100% - 96px)}.app-aviso img{display:none}}
