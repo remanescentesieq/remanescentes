@@ -62,16 +62,22 @@
     const fimMes = new Date(CRONOGRAMA.ano, i + 1, 0, 23, 59);
     const iniMes = new Date(CRONOGRAMA.ano, i, 1);
     const cls = fimMes < hoje ? "passado" : (iniMes <= hoje ? "atual" : "");
-    const evs = m.eventos.map((e) => `
-      <li><div class="dia"><b>${e.dia}</b><small>${e.dia_semana}</small></div>
-        <div class="ev"><b class="${e.tipo === "live" ? "tipo-live" : ""}">${e.nome}</b>
-          ${e.subtitulo ? `<span class="sub">${e.subtitulo}</span>` : ""}
-          ${e.tema ? `<span class="tema">“${e.tema}”${e.tema_ref ? " · " + e.tema_ref : ""}</span>` : ""}
-          ${e.hora ? `<span class="hora">${e.hora.replace("H", "h")}</span>` : ""}
+    const TAG = { culto: "Encontro mensal", live: "Live de oração", evento: "Evento especial" };
+    const WK = { "SÁB": "Sábado", "DOM": "Domingo", "SEG": "Segunda", "TER": "Terça", "QUA": "Quarta", "QUI": "Quinta", "SEX": "Sexta", "SÁB A DOM": "Sábado a domingo", "SEX A DOM": "Sexta a domingo" };
+    const AB = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+    const evs = m.eventos.slice().sort((a, b) => parseInt(a.dia) - parseInt(b.dia)).map((e) => `
+      <li class="ev-card ${e.tipo}">
+        <div class="ev-dia"><b${e.dia.length > 2 ? ' class="longo"' : ""}>${e.dia}</b><small>${e.dia_semana.replace(" A ", "–")}</small></div>
+        <div class="ev-txt">
+          <span class="ev-tag"><i></i>${TAG[e.tipo] || "Evento"}</span>
+          <h4>${e.nome}</h4>
+          ${e.subtitulo ? `<span class="ev-sub">${e.subtitulo}</span>` : ""}
+          ${e.tema ? `<span class="ev-sub">Tema: ${e.tema}${e.tema_ref ? " · " + e.tema_ref : ""}</span>` : ""}
+          <span class="ev-det">${WK[e.dia_semana] || e.dia_semana}${e.hora ? ` · <b>${e.hora}</b>` : ""} · ${e.dia}/${AB[i]}</span>
         </div></li>`).join("");
     const n = String(i + 1).padStart(2, "0");
     return `<article class="mes rev ${cls}">
-      <div class="mes-cab"><h3>${m.mes}</h3><span class="n">${n}</span></div>
+      <div class="mes-cab"><h3>${m.mes} <span>${CRONOGRAMA.ano}</span></h3><span class="n">${n}</span></div>
       <ul>${evs}</ul>
       <div class="mes-pe"><span>${m.devocional ? "Devocional no grupo" : ""}</span><a href="assets/cronograma/${n}.jpg" target="_blank" rel="noopener">Arte do mês →</a></div>
     </article>`;
