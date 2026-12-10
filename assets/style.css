@@ -85,10 +85,10 @@ section{padding:110px 0}
 .claro .eyebrow{color:var(--accent2)}
 .dois{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
 .dois p+p{margin-top:16px}
-.foto-pilha{position:relative;aspect-ratio:4/5}
+.foto-pilha{position:relative;aspect-ratio:7/5}
 .foto-pilha img{position:absolute;object-fit:cover;border-radius:var(--r);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.foto-pilha img:nth-child(1){inset:0 18% 14% 0;width:82%;height:86%}
-.foto-pilha img:nth-child(2){width:52%;height:46%;right:0;bottom:0;border:6px solid var(--cream)}
+.foto-pilha img:nth-child(1){left:0;bottom:0;width:86%;height:86%;object-position:center 60%}
+.foto-pilha img:nth-child(2){width:40%;height:36%;right:0;top:0;border:6px solid var(--cream)}
 .selo{margin-top:30px;padding:18px 22px;border-left:4px solid var(--accent2);background:#ebe1d1;border-radius:0 10px 10px 0;font-weight:600;color:var(--ink)!important}
 @media(max-width:900px){.dois{grid-template-columns:1fr;gap:44px}}
 
