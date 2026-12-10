@@ -14,9 +14,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Remanescentes">
 <link rel="stylesheet" href="assets/style.css">
-<script>/* animação de abertura: só no app instalado, 1 vez por vez que abre */
-(function(){try{var app=matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&]abertura=1/.test(location.search);
-if(app&&!sessionStorage.getItem("abriu")){sessionStorage.setItem("abriu","1");var h=document.documentElement;h.classList.add("abrindo");setTimeout(function(){h.classList.remove("abrindo")},2600);}}catch(e){}})();</script>
+<script>/* animação de abertura: no app e no navegador, na 1ª página de cada visita */
+(function(){try{var h=document.documentElement,k="abriu",f=/[?&]abertura=1/.test(location.search);
+if(f||!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");h.classList.add("abrindo");setTimeout(function(){h.classList.remove("abrindo")},2600);}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")sessionStorage.setItem("saiu",Date.now());else{var s=+sessionStorage.getItem("saiu")||0;if(s&&Date.now()-s>30*60*1000){h.classList.remove("abrindo");void h.offsetWidth;h.classList.add("abrindo");setTimeout(function(){h.classList.remove("abrindo")},2600);}}});}catch(e){}})();</script>
 </head>
 <body data-pagina="contribuir">
 
