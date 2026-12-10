@@ -1,7 +1,7 @@
 /* App Remanescentes: guarda o site no celular para abrir rápido e sem internet.
    Ao mudar o site, não precisa mexer aqui: páginas e scripts são sempre buscados
    na internet primeiro; a cópia guardada só é usada quando estiver sem sinal. */
-const CACHE = "remanescentes-v2";
+const CACHE = "remanescentes-v3";
 const BASICO = ["./", "index.html", "trabalhos.html", "cronograma.html", "contribuir.html",
   "assets/style.css", "assets/site.js", "assets/config.js", "assets/cronograma-2027.js",
   "assets/img/logo.png", "assets/img/favicon.png", "assets/img/ceu.jpg", "assets/img/qr-pix.png",
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   // páginas, CSS e JS: internet primeiro (sempre atualizado), cópia guardada se estiver offline
-  e.respondWith(fetch(req).then((res) => {
+  e.respondWith(fetch(req, { cache: "no-cache" }).then((res) => {
     if (res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(req, cp)); }
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("index.html"))));
