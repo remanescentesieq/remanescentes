@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribuir · Remanescentes</title>
+<meta name="description" content="Contribua com os trabalhos missionários e as ações sociais dos Remanescentes via PIX.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-pagina="contribuir">
+
+<section class="hero curto">
+  <div class="hero-bg" style="background-image:url(assets/fotos/6_blitz_08.jpg)"></div>
+  <div class="wrap">
+    <span class="eyebrow">Contribuir</span>
+    <h1>Sua oferta vira <span class="accent">trabalho nas ruas</span></h1>
+    <p class="lead">Cada contribuição ajuda a levar o evangelho e o cuidado a hospitais, presídios, asilos e famílias que precisam. “Cada um contribua segundo propôs no seu coração; não com tristeza, ou por necessidade; porque Deus ama ao que dá com alegria.” (2Co 9:7)</p>
+  </div>
+</section>
+
+<section style="padding-top:60px">
+  <div class="wrap pix-grid">
+    <div class="pix-card rev">
+      <img src="assets/img/logo.png" alt="" style="width:70px;margin:0 auto 10px">
+      <h3>Contribua via PIX</h3>
+      <p class="quem" id="quem"></p>
+      <div class="qr"><img src="assets/img/qr-pix.png" alt="QR Code PIX dos Remanescentes" width="300" height="300"></div>
+      <div class="campo">
+        <label id="tipoChave">Chave PIX</label>
+        <div class="linha"><div class="val" id="chave"></div><button class="copiar" data-copiar="chave">Copiar</button></div>
+      </div>
+      <div class="campo">
+        <label>PIX copia e cola</label>
+        <div class="linha"><div class="val mini" id="cc"></div><button class="copiar" data-copiar="cc">Copiar</button></div>
+      </div>
+    </div>
+
+    <div class="rev">
+      <span class="eyebrow">Como contribuir</span>
+      <h2>Simples e rápido</h2>
+      <ol class="passos">
+        <li><span><b>Abra o app do seu banco</b>e escolha a opção PIX.</span></li>
+        <li><span><b>Escaneie o QR Code ou cole a chave</b>No celular, use o botão “Copiar” do PIX copia e cola.</span></li>
+        <li><span><b>Confira o nome do recebedor</b>Deve aparecer <span id="nomeConf"></span>.</span></li>
+        <li><span><b>Se quiser, mande o comprovante</b>Assim a gente agradece e ora por você.</span></li>
+      </ol>
+      <span class="eyebrow" style="margin-top:10px">Para onde vai</span>
+      <div class="destinos">
+        <div><b>Missões</b><span>Visitas a hospitais, presídios e asilos</span></div>
+        <div><b>Ação social</b><span>Cestas, agasalhos e apoio a famílias</span></div>
+        <div><b>Evangelismo</b><span>Blitz de oração e material nas ruas</span></div>
+      </div>
+      <div class="btns"><a class="btn btn-primary" data-zap="Olá! Fiz uma contribuição para os Remanescentes. Segue o comprovante.">Enviar comprovante</a></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/config.js"></script>
+<script src="assets/cronograma-2027.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const P = SITE.pix;
+  document.getElementById("chave").textContent = P.chave;
+  document.getElementById("tipoChave").textContent = "Chave PIX (" + P.tipo + ")";
+  document.getElementById("cc").textContent = P.copiaECola;
+  document.getElementById("quem").textContent = P.titular + " · " + P.banco;
+  document.getElementById("nomeConf").textContent = P.titular;
+  const valores = { chave: P.chave.replace(/\D/g, "").replace(/^/, "+55"), cc: P.copiaECola };
+  document.querySelectorAll("[data-copiar]").forEach((b) => b.addEventListener("click", async () => {
+    const txt = valores[b.dataset.copiar];
+    try { await navigator.clipboard.writeText(txt); }
+    catch (e) {
+      const t = document.createElement("textarea"); t.value = txt; document.body.append(t); t.select();
+      try { document.execCommand("copy"); } catch (_) {} t.remove();
+    }
+    b.textContent = "Copiado!"; b.classList.add("ok");
+    setTimeout(() => { b.textContent = "Copiar"; b.classList.remove("ok"); }, 2200);
+  }));
+}
+</script>
+</body>
+</html>

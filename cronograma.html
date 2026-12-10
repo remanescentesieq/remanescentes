@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronograma 2027 · Remanescentes</title>
+<meta name="description" content="Cronograma 2027 do Ministério de Homens Remanescentes: reuniões, cultos, ações sociais, lives de oração e o Acampamento A Forja.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-pagina="cronograma">
+
+<section class="hero curto">
+  <div class="hero-bg" style="background-image:url(assets/fotos/2_conf_09.jpg)"></div>
+  <div class="wrap">
+    <span class="eyebrow">Ministério de Homens</span>
+    <h1>Cronograma <span class="accent">2027</span></h1>
+    <p class="lead">Reunião de homens todo 2º sábado do mês, às 19h30, na Igreja Quadrangular do Água Branca, em Contagem/MG. Confira os cultos, as ações e os encontros de cada mês.</p>
+  </div>
+</section>
+
+<section style="padding-top:50px">
+  <div class="wrap">
+    <div class="proximo rev" id="proximo"></div>
+
+    <div class="todo-mes">
+      <div class="rev"><i data-icon="cal"></i><p><b>Reunião de homens</b><span>Todo 2º sábado do mês, 19h30</span></p></div>
+      <div class="rev"><i data-icon="people"></i><p><b>Cultos e ações</b><span>Cultos temáticos, ações sociais e encontros regionais</span></p></div>
+      <div class="rev"><i data-icon="book"></i><p><b>Devocional semanal</b><span>Enviado no grupo dos Remanescentes no WhatsApp</span></p></div>
+    </div>
+
+    <div class="cab rev" style="margin-bottom:30px"><div><span class="eyebrow">Mês a mês</span><h2>Agenda do ano</h2></div>
+      <a class="btn btn-primary" data-zap="Olá! Vi o cronograma 2027 no site e quero participar dos Remanescentes.">Quero participar</a></div>
+    <div class="meses" id="meses"></div>
+
+    <div class="arte-anual">
+      <img class="rev" src="assets/img/cronograma-2027.jpg" alt="Arte do Cronograma 2027 dos Remanescentes" loading="lazy">
+      <div class="rev">
+        <span class="eyebrow">Para compartilhar</span>
+        <h2>Arte do ano inteiro</h2>
+        <p class="lead" style="margin-top:16px">Baixe a arte do cronograma e mande para aquele amigo que precisa estar com a gente. Cada mês também tem a sua arte pronta para Instagram, no link “Arte do mês” de cada cartão.</p>
+        <div class="btns"><a class="btn btn-ghost" href="assets/img/cronograma-2027.jpg" download>Baixar arte 2027</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/config.js"></script>
+<script src="assets/cronograma-2027.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  renderProximo(document.getElementById("proximo"));
+  const hoje = new Date();
+  const alvo = document.getElementById("meses");
+  alvo.innerHTML = CRONOGRAMA.meses.map((m, i) => {
+    const fimMes = new Date(CRONOGRAMA.ano, i + 1, 0, 23, 59);
+    const iniMes = new Date(CRONOGRAMA.ano, i, 1);
+    const cls = fimMes < hoje ? "passado" : (iniMes <= hoje ? "atual" : "");
+    const evs = m.eventos.map((e) => `
+      <li><div class="dia"><b>${e.dia}</b><small>${e.dia_semana}</small></div>
+        <div class="ev"><b class="${e.tipo === "live" ? "tipo-live" : ""}">${e.nome}</b>
+          ${e.subtitulo ? `<span class="sub">${e.subtitulo}</span>` : ""}
+          ${e.tema ? `<span class="tema">“${e.tema}”${e.tema_ref ? " · " + e.tema_ref : ""}</span>` : ""}
+          ${e.hora ? `<span class="hora">${e.hora.replace("H", "h")}</span>` : ""}
+        </div></li>`).join("");
+    const n = String(i + 1).padStart(2, "0");
+    return `<article class="mes rev ${cls}">
+      <div class="mes-cab"><h3>${m.mes}</h3><span class="n">${n}</span></div>
+      <ul>${evs}</ul>
+      <div class="mes-pe"><span>${m.devocional ? "Devocional no grupo" : ""}</span><a href="assets/cronograma/${n}.jpg" target="_blank" rel="noopener">Arte do mês →</a></div>
+    </article>`;
+  }).join("");
+  // os cartões entram com a animação de rolagem
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .1 });
+  alvo.querySelectorAll(".rev").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
