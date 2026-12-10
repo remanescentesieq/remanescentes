@@ -102,7 +102,9 @@ window.ATIVIDADES = [
   { id: "conf", nome: "Conferência de Homens", tipo: "cultos", tag: "Conferência", linha: "Palavra, oração e comunhão", capa: "2_conf_05.jpg",
     fotos: ["2_conf_09", "2_conf_01", "2_conf_02", "2_conf_03", "2_conf_10", "2_conf_04", "2_conf_12", "2_conf_05", "2_conf_11", "2_conf_06", "2_conf_07", "2_conf_08"] },
   { id: "culto-marco", nome: "Culto de Homens", tipo: "cultos", tag: "Culto · 14 de março", linha: "Onde 2026 começou", capa: "1_culto1403_08.jpg",
-    fotos: ["1_culto1403_04", "1_culto1403_01", "1_culto1403_09", "1_culto1403_05", "1_culto1403_08", "1_culto1403_02", "1_culto1403_07", "1_culto1403_03", "1_culto1403_06"] }
+    fotos: ["1_culto1403_04", "1_culto1403_01", "1_culto1403_09", "1_culto1403_05", "1_culto1403_08", "1_culto1403_02", "1_culto1403_07", "1_culto1403_03", "1_culto1403_06"] },
+  { id: "outros", nome: "Outros Trabalhos", tipo: "outros", tag: "Ação e comunhão", linha: "Futebol, lanches, batismo e muita comunhão", capa: "8_outros_01.jpg",
+    fotos: ["8_outros_01", "8_outros_02", "8_outros_03", "8_outros_04", "8_outros_05", "8_outros_06", "8_outros_07", "8_outros_08", "8_outros_09", "8_outros_10", "8_outros_11", "8_outros_12", "8_outros_13", "8_outros_14", "8_outros_15", "8_outros_16", "8_outros_17", "8_outros_18", "8_outros_19", "8_outros_20", "8_outros_21", "8_outros_22", "8_outros_23"] }
 ];
 
 /* itens que começam com "v:" são vídeos (NOME.mp4 + capa NOME.jpg + thumb_NOME.jpg) */
