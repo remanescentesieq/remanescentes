@@ -136,6 +136,8 @@ section{padding:110px 0}
 /* quando sobra 1 card na última linha, o primeiro (mais recente) vira destaque na linha inteira */
 .atividades .ativ:first-child:nth-last-child(3n+1){grid-column:1/-1;aspect-ratio:21/9}
 .atividades .ativ:first-child:nth-last-child(3n+1) img{object-position:center 35%}
+/* quando sobram 2, o primeiro ocupa 2 colunas */
+@media(min-width:901px){.atividades .ativ:first-child:nth-last-child(3n+2){grid-column:span 2;aspect-ratio:auto}.atividades .ativ:first-child:nth-last-child(3n+2) img{position:absolute;inset:0;object-position:center 35%}}
 @media(max-width:900px){.atividades{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.atividades{grid-template-columns:1fr}.ativ,.atividades .ativ:first-child:nth-last-child(3n+1){aspect-ratio:4/3.6}}
 
