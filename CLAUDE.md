@@ -19,7 +19,7 @@ No ar em: https://remanescentesieq.github.io/remanescentes/
 - `cronograma.html` — Cronograma 2027 mês a mês (o "próximo encontro" se atualiza sozinho pela data).
 - `contribuir.html` — PIX com QR Code.
 - `assets/style.css` — visual de todo o site. `assets/site.js` — menu, galerias/carrosséis (lista `ATIVIDADES`).
-- `assets/config.js` — WhatsApp, Instagram, endereço, PIX.
+- `assets/config.js` — WhatsApp (número num lugar só), Instagram, endereço, PIX e a lista `origens` do rastreio (link `?origem=instagram` → mensagem "Vim pelo Instagram…").
 - `assets/cronograma-2027.js` — eventos de 2027. `assets/cronograma/01.jpg`…`12.jpg` — artes de cada mês.
 - `assets/img/` — capas (`capa-conferencia`, `capa-trilha`, `capa-acampamento`), logo, QR do PIX.
 - `assets/fotos/` — fotos das galerias: cada foto precisa existir como `NOME.jpg` **e** `thumb_NOME.jpg`.

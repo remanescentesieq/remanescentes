@@ -2,7 +2,41 @@
    Os textos fixos de contato ficam em config.js. */
 (function () {
   const S = window.SITE;
-  const zapLink = (msg) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg || S.whatsappMensagem)}`;
+  /* ---------- rastreio: de onde a pessoa veio ---------- */
+  const origem = (function () {
+    const O = S.origens || {}, K = "origem-visita", DIAS = 30;
+    const nome = (k) => O[k] || (k.endsWith("_anuncio") && O[k.replace("_anuncio", "")] ? "anúncio do " + O[k.replace("_anuncio", "")] : k.replace(/_/g, " "));
+    let achou = null;
+    try {
+      const q = new URLSearchParams(location.search), ua = navigator.userAgent, ref = document.referrer;
+      const p = (q.get("origem") || q.get("utm_source") || "").toLowerCase().trim();
+      const anuncio = /cpc|paid|ads|anuncio/i.test(q.get("utm_medium") || "");
+      if (p) achou = nome(anuncio && O[p + "_anuncio"] ? p + "_anuncio" : p);
+      else if (q.has("gclid")) achou = O.google_anuncio;
+      else if (/Instagram/i.test(ua) || q.has("igshid") || q.has("igsh")) achou = O.instagram;
+      else if (/FBAN|FBAV|FB_IAB/i.test(ua) || q.has("fbclid")) achou = O.facebook;
+      else if (ref && !ref.includes(location.host)) {
+        const h = new URL(ref).hostname;
+        achou = /instagram\./.test(h) ? O.instagram : /facebook\.|fb\.me/.test(h) ? O.facebook : /google\./.test(h) ? O.google
+          : /youtube\.|youtu\.be/.test(h) ? O.youtube : /tiktok\./.test(h) ? O.tiktok : /whatsapp\.|wa\.me/.test(h) ? O.whatsapp : null;
+      }
+      if (achou) localStorage.setItem(K, JSON.stringify({ o: achou, t: Date.now() }));
+      else {
+        const g = JSON.parse(localStorage.getItem(K) || "null"); // lembra a origem por 30 dias (vale também no app)
+        if (g && Date.now() - g.t < DIAS * 864e5) achou = g.o;
+      }
+    } catch (e) {}
+    return achou;
+  })();
+  window.ORIGEM = origem;
+
+  // mensagem do WhatsApp: com a origem quando sabemos de onde a pessoa veio
+  const comOrigem = (msg) => {
+    if (!origem) return msg || S.whatsappMensagem;
+    if (!msg) return S.whatsappMensagemOrigem.replace("{origem}", origem);
+    return msg.replace(/^Olá!\s*/, `Olá! Vim pelo ${origem}. `);
+  };
+  const zapLink = (msg, semOrigem) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(semOrigem ? (msg || S.whatsappMensagem) : comOrigem(msg))}`;
   window.zapLink = zapLink;
 
   const I = {
@@ -76,7 +110,7 @@
   document.body.append(zap);
 
   /* links de WhatsApp/Instagram dentro das páginas */
-  document.querySelectorAll("[data-zap]").forEach((a) => { a.href = zapLink(a.dataset.zap || undefined); a.target = "_blank"; a.rel = "noopener"; a.insertAdjacentHTML("afterbegin", I.zap); });
+  document.querySelectorAll("[data-zap]").forEach((a) => { a.href = zapLink(a.dataset.zap || undefined, a.hasAttribute("data-sem-origem")); a.target = "_blank"; a.rel = "noopener"; a.insertAdjacentHTML("afterbegin", I.zap); });
   document.querySelectorAll("[data-ig]").forEach((a) => { a.href = S.instagram; a.target = "_blank"; a.rel = "noopener"; a.insertAdjacentHTML("afterbegin", I.ig); });
   document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = I[el.dataset.icon] || ""; });
 
