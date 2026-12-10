@@ -18,6 +18,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Remanescentes">
 <link rel="stylesheet" href="assets/style.css">
+<script>/* animação de abertura: só no app instalado, 1 vez por vez que abre */
+(function(){try{var app=matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&]abertura=1/.test(location.search);
+if(app&&!sessionStorage.getItem("abriu")){sessionStorage.setItem("abriu","1");var h=document.documentElement;h.classList.add("abrindo");setTimeout(function(){h.classList.remove("abrindo")},2600);}}catch(e){}})();</script>
 </head>
 <body data-pagina="inicio">
 
