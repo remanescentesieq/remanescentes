@@ -55,7 +55,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
         <span class="eyebrow">Para compartilhar</span>
         <h2>Arte do ano inteiro</h2>
         <p class="lead" style="margin-top:16px">Baixe a arte do cronograma e mande para aquele amigo que precisa estar com a gente. Cada mês também tem a sua arte pronta para Instagram, no link “Arte do mês” de cada cartão.</p>
-        <div class="btns"><a class="btn btn-ghost" href="assets/img/cronograma-2027.jpg" download>Baixar arte 2027</a></div>
+        <div class="btns"><a class="btn btn-ghost" href="assets/cronograma/status/ano-2027.jpg" download="Remanescentes_Cronograma_2027.jpg" target="_blank" rel="noopener">Baixar arte 2027</a></div>
       </div>
     </div>
   </div>
@@ -89,7 +89,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
     return `<article class="mes rev ${cls}">
       <div class="mes-cab"><h3>${m.mes} <span>${CRONOGRAMA.ano}</span></h3><span class="n">${n}</span></div>
       <ul>${evs}</ul>
-      <div class="mes-pe"><span>${m.devocional ? "Devocional no grupo" : ""}</span><a href="assets/cronograma/${n}.jpg" target="_blank" rel="noopener">Arte do mês →</a></div>
+      <div class="mes-pe"><span>${m.devocional ? "Devocional no grupo" : ""}</span><a href="assets/cronograma/status/${n}.jpg" download="Remanescentes_${n}_${m.mes}_2027.jpg" target="_blank" rel="noopener">Baixar arte do mês ↓</a></div>
     </article>`;
   }).join("");
   // os cartões entram com a animação de rolagem
