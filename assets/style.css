@@ -61,11 +61,13 @@ section{padding:110px 0}
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:150px 0 90px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);animation:zoom 18s ease-out forwards}
 @keyframes zoom{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,.55) 0%,rgba(13,11,9,.15) 35%,rgba(13,11,9,.75) 75%,var(--bg) 100%),linear-gradient(90deg,rgba(13,11,9,.85),rgba(13,11,9,0) 70%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,.5) 0%,rgba(13,11,9,.05) 30%,rgba(13,11,9,.55) 78%,var(--bg) 100%),linear-gradient(90deg,rgba(13,11,9,.7),rgba(13,11,9,0) 55%)}
 .hero .wrap{position:relative;z-index:2}
 .hero h1{max-width:900px}
 .hero .lead{color:#d8cdbd;margin-top:24px}
 .hero.curto{min-height:68vh}
+/* no computador, cabeçalho e capa usam a largura toda da tela (texto começa mais à esquerda) */
+@media(min-width:901px){.topo .wrap,.hero .wrap{width:calc(100% - 8vw);max-width:1680px}}
 .fatos{position:relative;z-index:2;margin-top:60px;display:flex;flex-wrap:wrap;gap:12px 34px;font-size:.84rem;color:var(--muted)}
 .fatos b{color:var(--txt);font-weight:600}
 .fatos span{display:flex;align-items:center;gap:9px}
