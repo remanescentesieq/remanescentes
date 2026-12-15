@@ -9,6 +9,7 @@
 <meta name="description" content="GMH Remanescentes: Grupo Missionário de Homens da Igreja do Evangelho Quadrangular, 24ª Regional. 21 igrejas, 1 propósito.">
 <meta property="og:image" content="../assets/../assets/img/brasao-gmh.png">
 <meta name="theme-color" content="#0d0b09">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 @font-face{font-family:Bebas;src:url(../assets/fonts/BebasNeue-Regular.ttf)}
 @font-face{font-family:Mont;src:url(../assets/fonts/Montserrat_wght.ttf);font-weight:100 900}
@@ -69,9 +70,16 @@ nav{display:flex;gap:22px;font-size:.8rem;font-weight:600;color:var(--mut)}nav a
 @media(max-width:860px){.dois{grid-template-columns:1fr}.pilares{grid-template-columns:1fr}}
 /* 3 mapa + 4 cards */
 .mapa{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:36px}
-.mapbox{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 40% 45%,#2a2016,#15110d 70%);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
-.pin{position:absolute;transform:translate(-50%,-100%);width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--card);border:2px solid var(--ac);cursor:pointer;display:grid;place-items:center}
+.mapbox{position:relative;background:#15110d;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+#mapaReal{height:400px;background:#1b1712}
+.leaflet-container{font-family:Mont,sans-serif}
+.leaflet-div-icon{background:none;border:0}
+.bandeja{padding:14px 16px 18px;border-top:1px solid var(--line)}
+.bandeja p{font-size:.78rem;color:var(--mut);margin-bottom:12px}
+.bandeja div{display:flex;flex-wrap:wrap;gap:12px 10px}
+.bandeja .pin{position:relative;transform:none}
+@media(max-width:600px){#mapaReal{height:320px}}
+.pin{position:absolute;transform:translate(-50%,-100%);padding:0;font-family:Mont,sans-serif;width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--card);border:2px solid var(--ac);cursor:pointer;display:grid;place-items:center}
 .pin span{rotate:45deg;font-size:.7rem;font-weight:700;color:var(--ac)}
 .pin.on,.pin:hover{background:var(--ac)}.pin.on span,.pin:hover span{color:#1a1006}
 .pin.real{background:var(--red);border-color:#fff}.pin.real span{color:#fff}
@@ -169,16 +177,13 @@ footer .base{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);f
     <h2>Nossas igrejas na 24ª Regional</h2>
   <p class="lead" style="margin-top:12px">Toque em um pino para ver o endereço e o horário de culto.</p>
   <div class="mapa">
-    <div class="mapbox" id="mapa" aria-label="Mapa das igrejas">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 180 C80 150 140 210 220 170 S340 120 400 150" stroke="#3a2e22" stroke-width="10" fill="none"/>
-        <path d="M120 0 C130 90 170 140 160 300" stroke="#2e251b" stroke-width="6" fill="none"/>
-        <path d="M280 0 C260 100 300 180 270 300" stroke="#2e251b" stroke-width="6" fill="none"/>
-      </svg>
+    <div class="mapbox" id="mapa">
+      <div id="mapaReal" aria-label="Mapa da Grande BH com as igrejas"></div>
+      <div class="bandeja"><p>Igrejas aguardando endereço: toque para ver os dados</p><div id="bandeja"></div></div>
     </div>
     <div class="info" id="info"></div>
   </div>
-  <p class="nota">Os pinos estão em posições de exemplo. Eles vão para o lugar certo quando a planilha das igrejas tiver os endereços (hoje só a IEQ Água Branca está preenchida).</p>
+  <p class="nota">A IEQ Água Branca está marcada no bairro Água Branca, em Contagem. As outras igrejas entram no mapa assim que os endereços forem enviados.</p>
 
     <div class="cards" id="cards" style="margin-top:6px"></div>
 </div></section>
@@ -222,20 +227,27 @@ footer .base{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);f
   <div class="base"><span>© 2027 GMH Remanescentes · 24ª Regional IEQ</span><a href="../">Site dos Remanescentes (IEQ Água Branca)</a></div>
 </div></footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="../assets/cronograma-2027.js"></script>
 <script>
 {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ZAP = "5531975149076";
 /* Igrejas: só a 1ª está preenchida. As outras entram quando a planilha for completada. */
-const pos = [[38,60],[22,30],[55,25],[70,40],[82,22],[15,55],[30,80],[48,85],[62,70],[80,62],[90,82],[12,15],[40,12],[66,12],[88,45],[25,45],[52,48],[74,85],[35,35],[60,58],[8,78]];
+/* coordenadas (latitude, longitude): preencha "geo" de cada igreja quando tiver o endereço */
+const pos = Array.from({length: 21}, (_, i) => i === 0 ? [-19.9297, -44.0328] : null);
 const igrejas = pos.map((p, i) => i === 0
-  ? {n:1, nome:"IEQ Água Branca", local:"Água Branca · Contagem/MG", culto:"Reunião de homens: 2º sábado do mês, 19h30", lider:"GMH Remanescentes", foto:"../assets/img/grupo-igreja.jpg", zap:ZAP, real:true, pos:p}
-  : {n:i+1, nome:`Igreja ${String(i+1).padStart(2,"0")}`, local:"Endereço a preencher", culto:"Horário a preencher", lider:"Líder de homens a confirmar", pos:p});
+  ? {n:1, nome:"IEQ Água Branca", local:"Água Branca · Contagem/MG", culto:"Reunião de homens: 2º sábado do mês, 19h30", lider:"GMH Remanescentes", foto:"../assets/img/grupo-igreja.jpg", zap:ZAP, real:true, geo:p}
+  : {n:i+1, nome:`Igreja ${String(i+1).padStart(2,"0")}`, local:"Endereço a preencher", culto:"Horário a preencher", lider:"Líder de homens a confirmar", geo:p});
 
 const mapa = document.getElementById("mapa"), info = document.getElementById("info"), cards = document.getElementById("cards");
-mapa.insertAdjacentHTML("beforeend", igrejas.map(g =>
-  `<button class="pin${g.real ? " real" : ""}" data-n="${g.n}" style="left:${g.pos[0]}%;top:${12 + g.pos[1] * .8}%" aria-label="${esc(g.nome)}"><span>${g.n}</span></button>`).join(""));
+const pinHTML = g => `<button class="pin${g.real ? " real" : ""}" data-n="${g.n}" aria-label="${esc(g.nome)}"><span>${g.n}</span></button>`;
+document.getElementById("bandeja").innerHTML = igrejas.filter(g => !g.geo).map(pinHTML).join("");
+if (window.L) {
+  const m = L.map("mapaReal", {scrollWheelZoom: false}).setView([-19.92, -44.0], 10);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "&copy; OpenStreetMap"}).addTo(m);
+  igrejas.filter(g => g.geo).forEach(g => L.marker(g.geo, {icon: L.divIcon({html: pinHTML(g).replace('class="pin', 'class="pin noMapa'), iconSize: [30, 30], iconAnchor: [0, 0]})}).addTo(m));
+}
 cards.innerHTML = igrejas.map(g => `<article class="card" id="ig${g.n}">
   <div class="ft">${g.foto ? `<img src="${g.foto}" alt="${esc(g.nome)}" loading="lazy">` : "Foto da igreja"}</div>
   <div class="bd"><h3>${g.n}. ${esc(g.nome)}</h3><p>${esc(g.local)}</p><p>${esc(g.culto)}</p><p><b style="color:var(--txt)">${esc(g.lider)}</b></p>
