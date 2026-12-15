@@ -60,7 +60,7 @@
   const header = document.createElement("header");
   header.className = "topo";
   header.innerHTML = `<div class="wrap">
-    <a class="marca" href="index.html"><img src="assets/img/logo.png" alt="Logo Remanescentes"><span>Remanescentes</span></a>
+    <a class="marca marca-gmh" href="index.html"><img src="assets/img/brasao-gmh.png" alt="Brasão do GMH, Grupo Missionário de Homens da Igreja Quadrangular"><span class="marca-txt"><span>GMH Remanescentes</span><small>Grupo Missionário de Homens</small></span></a>
     <button class="burger" aria-label="Abrir menu">${I.menu}</button>
     <nav class="menu">
       ${links.map(([h, t, k]) => `<a href="${h}" class="${pag === k ? "ativo" : ""}">${t}</a>`).join("")}
