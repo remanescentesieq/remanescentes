@@ -4,7 +4,7 @@
 const CACHE = "remanescentes-v3";
 const BASICO = ["./", "index.html", "trabalhos.html", "cronograma.html", "contribuir.html",
   "assets/style.css", "assets/site.js", "assets/config.js", "assets/cronograma-2027.js",
-  "assets/img/logo.png", "assets/img/favicon.png", "assets/img/ceu.jpg", "assets/img/qr-pix.png",
+  "assets/img/logo.png", "assets/img/brasao-gmh.png", "assets/img/favicon.png", "assets/img/ceu.jpg", "assets/img/qr-pix.png",
   "assets/fonts/BebasNeue-Regular.ttf", "assets/fonts/Montserrat_wght.ttf", "assets/fonts/PlayfairDisplay-Italic_wght.ttf",
   "manifest.webmanifest", "assets/app/icon-192.png", "assets/app/logo-abertura.png"];
 
