@@ -50,6 +50,9 @@ nav{display:flex;gap:22px;font-size:.8rem;font-weight:600;color:#fff}nav a:hover
 .ieq{width:min(170px,32vw);aspect-ratio:1;border-radius:50%;border:2px dashed var(--mut);display:grid;place-items:center;text-align:center;font-size:.75rem;color:var(--mut);padding:18px}
 .quad{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .quad li{font-size:.82rem;font-weight:700;padding:6px 12px 6px 10px;border-radius:99px;background:rgba(255,255,255,.07);border-left:5px solid var(--c)}
+.loc{margin-top:18px;background:var(--azul);color:#fff}
+.loc:hover{filter:brightness(1.15)}
+.loc-map{width:40px;height:40px;border-radius:8px;border:2px solid rgba(0,0,0,.25);background:#fff;color:var(--azul);display:grid;place-items:center;cursor:pointer;padding:0}
 .perto-msg{margin-top:6px;padding:10px 12px;border-radius:10px;background:rgba(31,95,174,.18);border-left:4px solid var(--azul);color:var(--txt)!important;font-size:.9rem}
 .faixa{margin-top:26px;display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;font-size:.95rem}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -187,7 +190,8 @@ footer .base{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);f
 <!-- 3 + 4 -->
 <section id="igrejas"><div class="w">
     <h2>Nossas igrejas na 24ª Regional</h2>
-  <p class="lead" style="margin-top:12px">Toque em um pino para ver o endereço e o horário de culto.</p>
+  <p class="lead" style="margin-top:12px">Toque em um pino para ver o endereço e o horário de culto, ou use sua localização para achar a igreja mais perto.</p>
+  <button class="btn loc" id="perto2" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg><span>Usar minha localização</span></button>
   <div class="mapa">
     <div class="mapbox" id="mapa">
       <div id="mapaReal" aria-label="Mapa da Grande BH com as igrejas"></div>
@@ -282,13 +286,15 @@ let extra = "";
 const km = (a, b) => { const r = x => x * Math.PI / 180, R = 6371, dLa = r(b[0] - a[0]), dLo = r(b[1] - a[1]);
   const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const aviso = t => `<p class="perto-msg">${t}</p>`;
-document.getElementById("perto").addEventListener("click", () => {
-  const btn = document.getElementById("perto");
+const BTNS = ["perto", "perto2"].map(i => document.getElementById(i));
+const rotulos = BTNS.map(b => b.innerHTML);
+const estado = t => BTNS.forEach((b, i) => { if (t) b.lastChild.textContent = t; else b.innerHTML = rotulos[i]; });
+const acharPerto = () => {
   document.getElementById("igrejas").scrollIntoView({behavior: "smooth"});
   if (!navigator.geolocation) { extra = aviso("Seu navegador não informa a localização. Toque nos pinos do mapa para ver as igrejas."); sel(1); return; }
-  btn.textContent = "Procurando sua localização…";
+  estado("Procurando sua localização…");
   navigator.geolocation.getCurrentPosition(p => {
-    btn.textContent = "Encontre uma igreja perto de você";
+    estado();
     const aqui = [p.coords.latitude, p.coords.longitude];
     const lista = igrejas.filter(g => g.geo).map(g => ({g, d: km(aqui, g.geo)})).sort((a, b) => a.d - b.d);
     const mais = lista[0];
@@ -301,11 +307,16 @@ document.getElementById("perto").addEventListener("click", () => {
     extra = aviso(`A igreja mais perto de você é a <b>${esc(mais.g.nome)}</b>, a cerca de ${d}.` + (igrejas.some(g => !g.geo) ? " Novas igrejas entram no mapa assim que tivermos os endereços." : ""));
     sel(mais.g.n);
   }, () => {
-    btn.textContent = "Encontre uma igreja perto de você";
+    estado();
     extra = aviso("Não conseguimos sua localização (a permissão foi negada ou o sinal falhou). Toque nos pinos do mapa para ver as igrejas.");
     sel(1);
   }, {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000});
-});
+};
+BTNS.forEach(b => b.addEventListener("click", acharPerto));
+if (m) {
+  const Loc = L.Control.extend({onAdd() { const a = L.DomUtil.create("button", "loc-map"); a.type = "button"; a.title = "Usar minha localização"; a.setAttribute("aria-label", "Usar minha localização"); a.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>`; L.DomEvent.on(a, "click", e => { L.DomEvent.stop(e); acharPerto(); }); return a; }});
+  new Loc({position: "topright"}).addTo(m);
+}
 mapa.addEventListener("click", e => { const b = e.target.closest(".pin"); if (b) sel(+b.dataset.n); });
 sel(1);
 
